@@ -7,15 +7,24 @@ const css = `
 .jp .serif{font-family:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
 .jp :focus-visible{outline:3px solid #F4B8A5;outline-offset:3px}
 .jp-wrap{max-width:1040px;margin:0 auto;padding:0 28px}
-.jp-top{background:var(--night);color:#fff;padding:22px 0 64px}
+.jp-top{background:var(--night);color:#fff;padding:22px 0 84px;overflow:hidden}
+.jp-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center;margin-top:30px}
+.jp-hero h1{margin:0 0 14px}
+.jp-herobtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.jp-herobtns .jp-btn{margin-top:0}
+.jp-shelf{position:relative;height:340px}
+.jp-shelfimg{position:absolute;width:210px;height:auto;border-radius:3px 8px 8px 3px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.jp-shelf0{left:2%;top:24px;transform:rotate(-4deg)}
+.jp-shelf1{left:51%;top:0;transform:rotate(3deg)}
 .jp-brand{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
 .jp-brand span{color:#EE8F76}
-.jp-top h1{font-size:clamp(30px,4.4vw,46px);line-height:1.14;letter-spacing:-.8px;font-weight:600;margin:44px 0 14px;max-width:640px}
-.jp-top p{margin:0;font-size:18px;line-height:1.6;color:#C9D0E0;max-width:560px}
-.jp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:-34px;padding-bottom:56px}
-.jp-card{background:#fff;border:1px solid #EADFCF;border-radius:22px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
-.jp-cover{width:150px;height:225px;border-radius:3px 8px 8px 3px;object-fit:cover;box-shadow:6px 10px 26px rgba(20,33,61,.35);margin-bottom:14px}
-.jp-tile{width:150px;height:225px;border-radius:3px 8px 8px 3px;background:var(--night);color:#fff;font-size:19px;line-height:1.2;display:flex;align-items:flex-end;padding:16px;box-shadow:6px 10px 26px rgba(20,33,61,.35);border-bottom:10px solid var(--coral);margin-bottom:14px}
+.jp-top h1{font-size:clamp(30px,4.4vw,46px);line-height:1.14;letter-spacing:-.8px;font-weight:600;max-width:560px}
+.jp-top p{margin:0;font-size:18px;line-height:1.6;color:#C9D0E0;max-width:520px}
+.jp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px;margin-top:-34px;padding-bottom:56px}
+.jp-card{background:#fff;border:1px solid #EADFCF;border-radius:22px;padding:26px;display:grid;grid-template-columns:128px 1fr;column-gap:24px;align-items:center}
+.jp-card .jp-body{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.jp-cover{width:128px;height:192px;border-radius:3px 8px 8px 3px;object-fit:cover;box-shadow:6px 10px 26px rgba(20,33,61,.35);margin:0}
+.jp-tile{width:128px;height:192px;border-radius:3px 8px 8px 3px;background:var(--night);color:#fff;font-size:19px;line-height:1.2;display:flex;align-items:flex-end;padding:16px;box-shadow:6px 10px 26px rgba(20,33,61,.35);border-bottom:10px solid var(--coral);margin:0}
 .jp-for{font-size:14px;font-weight:600;color:#B4573F;margin:0}
 .jp-card h2{font-size:24px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.3px}
 .jp-card p{margin:4px 0 14px;font-size:15px;line-height:1.65;color:var(--muted)}
@@ -44,7 +53,8 @@ const css = `
 .jp-link:hover{background:var(--night);color:#fff}
 .jp-foot{max-width:640px;margin:0 auto;padding:0 24px 44px;text-align:center;font-size:13px;color:#8B8F9C;line-height:1.7}
 .jp-foot a{color:#B4573F;text-decoration:none;margin:0 8px}
-@media (max-width:560px){.jp-wrap{padding:0 20px}.jp-card{padding:24px}}
+@media (max-width:860px){.jp-hero{grid-template-columns:1fr}.jp-shelf{height:300px;order:2}.jp-shelfimg{width:170px}.jp-shelf0{left:calc(50% - 178px)}.jp-shelf1{left:calc(50% + 6px)}}
+@media (max-width:560px){.jp-wrap{padding:0 20px}.jp-card{padding:22px;grid-template-columns:96px 1fr;column-gap:16px}.jp-cover,.jp-tile{width:96px;height:144px}.jp-cards{grid-template-columns:1fr}}
 `;
 
 export default function JournalsPage() {
@@ -54,8 +64,22 @@ export default function JournalsPage() {
       <header className="jp-top">
         <div className="jp-wrap">
           <a className="jp-brand serif" href="/">Ask<span>Neer</span></a>
-          <h1 className="serif">A Christmas gift they&rsquo;ll keep for years.</h1>
-          <p>Guided keepsake journals for new parents. The first year goes fast, and this is where they catch it. Order early so it arrives in time.</p>
+          <div className="jp-hero">
+            <div>
+              <h1 className="serif">A Christmas gift they&rsquo;ll keep for years.</h1>
+              <p>Guided keepsake journals for new parents. The first year goes fast, and this is where they catch it. Order early so it arrives in time.</p>
+              <div className="jp-herobtns">
+                {LIVE_JOURNALS.map((j) => (
+                  <a className="jp-btn" key={j.id} href={j.url} target="_blank" rel="noopener noreferrer">{j.forWho.replace("A gift for a", "For a")}</a>
+                ))}
+              </div>
+            </div>
+            <div className="jp-shelf" aria-hidden="true">
+              {LIVE_JOURNALS.filter((j) => j.cover).map((j, i) => (
+                <img key={j.id} className={`jp-shelfimg jp-shelf${i}`} src={j.cover} alt="" width={200} height={300} />
+              ))}
+            </div>
+          </div>
         </div>
       </header>
 
@@ -68,11 +92,13 @@ export default function JournalsPage() {
               ) : (
                 <div className="jp-tile serif" aria-hidden="true">{j.title}</div>
               )}
+              <div className="jp-body">
               <p className="jp-for">{j.forWho}</p>
               <h2 id={`j-${j.id}`} className="serif">{j.title}</h2>
               <p>{j.blurb}</p>
               <a className="jp-btn" href={j.url} target="_blank" rel="noopener noreferrer">See it on Amazon</a>
               <span className="jp-small">Opens Amazon.</span>
+              </div>
             </section>
           ))}
         </div>
