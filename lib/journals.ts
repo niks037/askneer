@@ -23,8 +23,9 @@ export const JOURNALS: Journal[] = [
     id: "mom",
     title: "The Moments That Made Me Mom",
     forWho: "A gift for a new mom",
-    blurb: "A guided keepsake journal for a mom's first-year moments, with prompts that make it easy to start.",
+    blurb: "Twelve monthly sections with milestone checklists, gentle prompts and photo pages, plus keepsake pages for the birth story and a letter for their first birthday.",
     url: "https://www.amazon.com/dp/B0HPCVD8ZX",
+    cover: "/journal-mom-cover.jpg",
   },
   {
     id: "pregnancy",
