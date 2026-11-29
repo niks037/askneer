@@ -63,7 +63,7 @@ export default function JournalsPage() {
       <style>{css}</style>
       <header className="jp-top">
         <div className="jp-wrap">
-          <a className="jp-brand serif" href="/">Ask<span>Neer</span></a>
+          <a className="jp-brand serif" href="/">Neern<span>Mom</span></a>
           <div className="jp-hero">
             <div>
               <h1 className="serif">A Christmas gift they&rsquo;ll keep for years.</h1>
