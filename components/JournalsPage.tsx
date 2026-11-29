@@ -27,6 +27,16 @@ const css = `
 .jp-why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
 .jp-why li{background:#fff;border:1px solid #EADFCF;border-radius:16px;padding:18px 20px;font-size:15px;line-height:1.55;color:var(--muted)}
 .jp-why li strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.jp-app{background:var(--night);color:#fff;border-radius:22px;padding:32px;margin-bottom:28px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+.jp-app h2{margin:0 0 10px;font-size:28px;line-height:1.2;font-weight:600;letter-spacing:-.4px}
+.jp-app h2 span{color:#EE8F76}
+.jp-app p{margin:0 0 18px;color:#C9D0E0;line-height:1.65;font-size:16px}
+.jp-small-dark{display:block;color:#9AA3B8;margin-top:10px}
+.jp-bubbles{display:flex;flex-direction:column;gap:10px}
+.jp-b1,.jp-b2{border-radius:18px;padding:12px 16px;font-size:14px;line-height:1.5;max-width:92%}
+.jp-b1{background:var(--coral);color:#fff;align-self:flex-end}
+.jp-b2{background:var(--paper);color:var(--ink)}
+@media (max-width:760px){.jp-app{grid-template-columns:1fr;padding:24px}}
 .jp-more{background:var(--sand);border-radius:22px;padding:28px;margin-bottom:56px}
 .jp-more h2{margin:0 0 6px;font-size:22px;font-weight:600}
 .jp-more p{margin:0 0 14px;color:var(--muted);line-height:1.6}
@@ -74,6 +84,19 @@ export default function JournalsPage() {
             <li><strong>Easy to start.</strong> Gentle prompts, no blank-page pressure.</li>
             <li><strong>It becomes a keepsake.</strong> A year of small moments, in their own words.</li>
           </ul>
+        </section>
+
+        <section className="jp-app" aria-labelledby="app-h">
+          <div>
+            <h2 id="app-h" className="serif">Have a baby question right now? Ask <span>AskNeer</span>.</h2>
+            <p>Our free app gives answers built for your child&rsquo;s exact age, and remembers what you&rsquo;ve told it, like allergies, milestones and sleep habits.</p>
+            <a className="jp-btn" href="/">Try AskNeer free</a>
+            <span className="jp-small jp-small-dark">Free to start. 3 questions a day, no card needed.</span>
+          </div>
+          <div className="jp-bubbles" aria-hidden="true">
+            <div className="jp-b1">She woke up crying again. Is this normal at 8 months?</div>
+            <div className="jp-b2">Very common at 8 months. Night waking is often a sleep leap or separation worry. Here&rsquo;s what helps tonight&hellip;</div>
+          </div>
         </section>
 
         <section className="jp-more" aria-labelledby="more-h">
