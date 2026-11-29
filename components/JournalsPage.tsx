@@ -22,6 +22,11 @@ const css = `
 .jp-btn{display:inline-block;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:700;text-decoration:none;background:var(--coral);color:#fff;margin-top:auto}
 .jp-btn:hover{background:#cf6a4f}
 .jp-small{font-size:13px;color:#8B8F9C;margin-top:8px}
+.jp-why{margin:0 0 28px}
+.jp-why h2{margin:0 0 14px;font-size:24px;font-weight:600}
+.jp-why ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.jp-why li{background:#fff;border:1px solid #EADFCF;border-radius:16px;padding:18px 20px;font-size:15px;line-height:1.55;color:var(--muted)}
+.jp-why li strong{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 .jp-more{background:var(--sand);border-radius:22px;padding:28px;margin-bottom:56px}
 .jp-more h2{margin:0 0 6px;font-size:22px;font-weight:600}
 .jp-more p{margin:0 0 14px;color:var(--muted);line-height:1.6}
@@ -39,8 +44,8 @@ export default function JournalsPage() {
       <header className="jp-top">
         <div className="jp-wrap">
           <a className="jp-brand serif" href="/">Ask<span>Neer</span></a>
-          <h1 className="serif">The first year goes fast. Keep the moments.</h1>
-          <p>Guided keepsake journals from NeernMom. Simple prompts, so it&rsquo;s easy to start, and a gift they will keep for years.</p>
+          <h1 className="serif">A Christmas gift they&rsquo;ll keep for years.</h1>
+          <p>Guided keepsake journals for new parents. The first year goes fast, and this is where they catch it. Order early so it arrives in time.</p>
         </div>
       </header>
 
@@ -62,10 +67,19 @@ export default function JournalsPage() {
           ))}
         </div>
 
+        <section className="jp-why" aria-labelledby="why-h">
+          <h2 id="why-h" className="serif">Why it makes a good gift</h2>
+          <ul>
+            <li><strong>Not another baby item.</strong> It&rsquo;s something just for them.</li>
+            <li><strong>Easy to start.</strong> Gentle prompts, no blank-page pressure.</li>
+            <li><strong>It becomes a keepsake.</strong> A year of small moments, in their own words.</li>
+          </ul>
+        </section>
+
         <section className="jp-more" aria-labelledby="more-h">
-          <h2 id="more-h" className="serif">Want something free first?</h2>
-          <p>Get our baby sleep cheat sheet by email, or ask AskNeer a question about your baby.</p>
-          <a className="jp-link" href="/sleep">Get the free sleep cheat sheet</a>
+          <h2 id="more-h" className="serif">Know a tired parent? Send them this too.</h2>
+          <p>Our free baby sleep cheat sheet is a small gift that costs nothing. We email it to them.</p>
+          <a className="jp-link" href="/sleep">Get the free cheat sheet</a>
         </section>
       </main>
 

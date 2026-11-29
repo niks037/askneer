@@ -199,7 +199,7 @@ export default function LandingHub({ onGoogle }: { onGoogle: () => void }) {
                 </div>
               ))}
             </div>
-            <a className="lh-jall" href="/journals">See all journals</a>
+            <a className="lh-jall" href="/journals">See Christmas gift ideas</a>
             <span className="lh-small">Buttons open Amazon.</span>
           </section>
         </div>
