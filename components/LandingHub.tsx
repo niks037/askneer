@@ -63,14 +63,16 @@ const css = `
 .lh-btn{display:inline-block;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid var(--night);color:var(--night);background:transparent;transition:background .15s,color .15s}
 .lh-btn:hover{background:var(--night);color:#fff}
 .lh-grid2{align-items:stretch}
-.lh-multi{display:flex !important;flex-direction:column;justify-content:center;align-items:stretch !important}
+.lh-multi{display:flex !important;flex-direction:column;justify-content:center;align-items:stretch !important;gap:0 !important}
+.lh-multi h2{margin:0 0 8px}
+.lh-multi p{margin:0 0 22px}
 .lh-jgrid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:18px;margin:2px 0 4px}
 .lh-jitem{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .lh-jcover{width:100%;max-width:104px;aspect-ratio:2/3;object-fit:cover;border-radius:3px 7px 7px 3px;box-shadow:5px 8px 20px rgba(20,33,61,.3)}
 .lh-jtile{width:100%;max-width:104px;aspect-ratio:2/3;border-radius:3px 7px 7px 3px;background:var(--night);color:#fff;font-size:13px;line-height:1.2;display:flex;align-items:flex-end;text-align:left;padding:10px;box-shadow:5px 8px 20px rgba(20,33,61,.3);border-bottom:7px solid var(--coral)}
 .lh-jitem h3{margin:0;font-size:14px;line-height:1.3;font-weight:600;min-height:36px}
 .lh-jitem .lh-btn{width:100%;max-width:140px;text-align:center;padding:9px 6px;font-size:13px;white-space:nowrap}
-.lh-jall{display:inline-block;margin-top:18px;font-size:14px;font-weight:600;color:#B4573F;text-decoration:none}
+.lh-jall{display:inline-block;margin-top:22px;align-self:flex-start;font-size:14px;font-weight:600;color:#B4573F;text-decoration:none}
 .lh-sheet{align-items:center}
 .lh-small{display:block;margin-top:8px;font-size:13px;color:#8B8F9C}
 
@@ -200,7 +202,6 @@ export default function LandingHub({ onGoogle }: { onGoogle: () => void }) {
               ))}
             </div>
             <a className="lh-jall" href="/journals">See Christmas gift ideas</a>
-            <span className="lh-small">Buttons open Amazon.</span>
           </section>
         </div>
       </main>
