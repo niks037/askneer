@@ -1,0 +1,81 @@
+import { LIVE_JOURNALS } from "@/lib/journals";
+
+const css = `
+.jp{--night:#14213D;--paper:#FBF6EE;--sand:#F1E4D1;--coral:#E07A5F;--ink:#1B2236;--muted:#5E6577;
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:var(--paper);min-height:100vh}
+.jp *{box-sizing:border-box}
+.jp .serif{font-family:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
+.jp :focus-visible{outline:3px solid #F4B8A5;outline-offset:3px}
+.jp-wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+.jp-top{background:var(--night);color:#fff;padding:22px 0 64px}
+.jp-brand{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+.jp-brand span{color:#EE8F76}
+.jp-top h1{font-size:clamp(30px,4.4vw,46px);line-height:1.14;letter-spacing:-.8px;font-weight:600;margin:44px 0 14px;max-width:640px}
+.jp-top p{margin:0;font-size:18px;line-height:1.6;color:#C9D0E0;max-width:560px}
+.jp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:-34px;padding-bottom:56px}
+.jp-card{background:#fff;border:1px solid #EADFCF;border-radius:22px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.jp-cover{width:150px;height:225px;border-radius:3px 8px 8px 3px;object-fit:cover;box-shadow:6px 10px 26px rgba(20,33,61,.35);margin-bottom:14px}
+.jp-tile{width:150px;height:225px;border-radius:3px 8px 8px 3px;background:var(--night);color:#fff;font-size:19px;line-height:1.2;display:flex;align-items:flex-end;padding:16px;box-shadow:6px 10px 26px rgba(20,33,61,.35);border-bottom:10px solid var(--coral);margin-bottom:14px}
+.jp-for{font-size:14px;font-weight:600;color:#B4573F;margin:0}
+.jp-card h2{font-size:24px;line-height:1.2;margin:0;font-weight:600;letter-spacing:-.3px}
+.jp-card p{margin:4px 0 14px;font-size:15px;line-height:1.65;color:var(--muted)}
+.jp-btn{display:inline-block;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:700;text-decoration:none;background:var(--coral);color:#fff;margin-top:auto}
+.jp-btn:hover{background:#cf6a4f}
+.jp-small{font-size:13px;color:#8B8F9C;margin-top:8px}
+.jp-more{background:var(--sand);border-radius:22px;padding:28px;margin-bottom:56px}
+.jp-more h2{margin:0 0 6px;font-size:22px;font-weight:600}
+.jp-more p{margin:0 0 14px;color:var(--muted);line-height:1.6}
+.jp-link{display:inline-block;font-weight:700;color:var(--night);text-decoration:none;border:2px solid var(--night);border-radius:12px;padding:11px 18px;font-size:15px}
+.jp-link:hover{background:var(--night);color:#fff}
+.jp-foot{max-width:640px;margin:0 auto;padding:0 24px 44px;text-align:center;font-size:13px;color:#8B8F9C;line-height:1.7}
+.jp-foot a{color:#B4573F;text-decoration:none;margin:0 8px}
+@media (max-width:560px){.jp-wrap{padding:0 20px}.jp-card{padding:24px}}
+`;
+
+export default function JournalsPage() {
+  return (
+    <div className="jp">
+      <style>{css}</style>
+      <header className="jp-top">
+        <div className="jp-wrap">
+          <a className="jp-brand serif" href="/">Ask<span>Neer</span></a>
+          <h1 className="serif">The first year goes fast. Keep the moments.</h1>
+          <p>Guided keepsake journals from NeernMom. Simple prompts, so it&rsquo;s easy to start, and a gift they will keep for years.</p>
+        </div>
+      </header>
+
+      <main className="jp-wrap">
+        <div className="jp-cards">
+          {LIVE_JOURNALS.map((j) => (
+            <section className="jp-card" key={j.id} aria-labelledby={`j-${j.id}`}>
+              {j.cover ? (
+                <img className="jp-cover" src={j.cover} alt={`Cover of ${j.title}`} width={150} height={225} loading="lazy" />
+              ) : (
+                <div className="jp-tile serif" aria-hidden="true">{j.title}</div>
+              )}
+              <p className="jp-for">{j.forWho}</p>
+              <h2 id={`j-${j.id}`} className="serif">{j.title}</h2>
+              <p>{j.blurb}</p>
+              <a className="jp-btn" href={j.url} target="_blank" rel="noopener noreferrer">See it on Amazon</a>
+              <span className="jp-small">Opens Amazon.</span>
+            </section>
+          ))}
+        </div>
+
+        <section className="jp-more" aria-labelledby="more-h">
+          <h2 id="more-h" className="serif">Want something free first?</h2>
+          <p>Get our baby sleep cheat sheet by email, or ask AskNeer a question about your baby.</p>
+          <a className="jp-link" href="/sleep">Get the free sleep cheat sheet</a>
+        </section>
+      </main>
+
+      <footer className="jp-foot">
+        <p style={{ margin: 0 }}>
+          <a href="/">Home</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+        </p>
+      </footer>
+    </div>
+  );
+}
