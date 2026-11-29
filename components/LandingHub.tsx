@@ -62,13 +62,16 @@ const css = `
 .lh-journal .lh-img{box-shadow:6px 10px 26px rgba(20,33,61,.35);border-radius:3px 8px 8px 3px}
 .lh-btn{display:inline-block;border-radius:12px;padding:12px 20px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:2px solid var(--night);color:var(--night);background:transparent;transition:background .15s,color .15s}
 .lh-btn:hover{background:var(--night);color:#fff}
-.lh-jlist{display:grid;gap:14px}
-.lh-jrow{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;background:rgba(255,255,255,.6);border-radius:14px;padding:10px 12px}
-.lh-jthumb{width:54px;height:80px;border-radius:2px 5px 5px 2px;object-fit:cover;box-shadow:3px 5px 12px rgba(20,33,61,.3)}
-.lh-jtile{width:54px;height:80px;border-radius:2px 5px 5px 2px;background:var(--night);color:#fff;font-size:9px;line-height:1.2;display:flex;align-items:flex-end;padding:6px;box-shadow:3px 5px 12px rgba(20,33,61,.3);border-bottom:5px solid var(--coral)}
-.lh-jrow h3{margin:0;font-size:16px;line-height:1.25;font-weight:600}
-.lh-jrow .lh-btn{padding:9px 14px;font-size:14px;white-space:nowrap}
-.lh-jall{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;color:#B4573F;text-decoration:none}
+.lh-grid2{align-items:stretch}
+.lh-multi{display:flex !important;flex-direction:column;justify-content:center;align-items:stretch !important}
+.lh-jgrid{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:18px;margin:2px 0 4px}
+.lh-jitem{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.lh-jcover{width:100%;max-width:104px;aspect-ratio:2/3;object-fit:cover;border-radius:3px 7px 7px 3px;box-shadow:5px 8px 20px rgba(20,33,61,.3)}
+.lh-jtile{width:100%;max-width:104px;aspect-ratio:2/3;border-radius:3px 7px 7px 3px;background:var(--night);color:#fff;font-size:13px;line-height:1.2;display:flex;align-items:flex-end;text-align:left;padding:10px;box-shadow:5px 8px 20px rgba(20,33,61,.3);border-bottom:7px solid var(--coral)}
+.lh-jitem h3{margin:0;font-size:14px;line-height:1.3;font-weight:600;min-height:36px}
+.lh-jitem .lh-btn{width:100%;max-width:140px;text-align:center;padding:9px 6px;font-size:13px;white-space:nowrap}
+.lh-jall{display:inline-block;margin-top:18px;font-size:14px;font-weight:600;color:#B4573F;text-decoration:none}
+.lh-sheet{align-items:center}
 .lh-small{display:block;margin-top:8px;font-size:13px;color:#8B8F9C}
 
 .lh-foot{max-width:640px;margin:0 auto;padding:36px 24px 44px;text-align:center;font-size:13px;color:#8B8F9C;line-height:1.7}
@@ -82,8 +85,6 @@ const css = `
 @media (max-width:560px){
   .lh-panel{grid-template-columns:1fr;gap:20px;padding:24px;justify-items:start}
   .lh-panel .lh-img{width:132px}
-  .lh-jrow{grid-template-columns:54px 1fr}
-  .lh-jrow .lh-btn{grid-column:1 / -1;text-align:center}
   .lh-panel h2{font-size:23px}
   .lh-wrap{padding:0 20px}
 }
@@ -182,19 +183,19 @@ export default function LandingHub({ onGoogle }: { onGoogle: () => void }) {
             </div>
           </section>
 
-          <section className="lh-panel lh-journal lh-multi" aria-labelledby="journal-h" style={{ display: "block" }}>
+          <section className="lh-panel lh-journal lh-multi" aria-labelledby="journal-h">
             <h2 id="journal-h" className="serif">Keepsake journals for a baby&rsquo;s first year</h2>
             <p>Guided journals for the moments you never want to forget. Each one makes a gift.</p>
-            <div className="lh-jlist">
+            <div className="lh-jgrid">
               {LIVE_JOURNALS.map((j) => (
-                <div className="lh-jrow" key={j.id}>
+                <div className="lh-jitem" key={j.id}>
                   {j.cover ? (
-                    <img className="lh-jthumb" src={j.cover} alt={`Cover of ${j.title}`} width={54} height={80} loading="lazy" />
+                    <img className="lh-jcover" src={j.cover} alt={`Cover of ${j.title}`} width={104} height={156} loading="lazy" />
                   ) : (
                     <div className="lh-jtile serif" aria-hidden="true">{j.title}</div>
                   )}
                   <h3 className="serif">{j.title}</h3>
-                  <a className="lh-btn" href={j.url} target="_blank" rel="noopener noreferrer">See it on Amazon</a>
+                  <a className="lh-btn" href={j.url} target="_blank" rel="noopener noreferrer" aria-label={`See ${j.title} on Amazon`}>See on Amazon</a>
                 </div>
               ))}
             </div>
